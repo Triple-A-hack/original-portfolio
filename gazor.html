@@ -1,0 +1,247 @@
+
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+  <link rel="icon" type="image/png" href="gazor.png">
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#0f1720; --muted:#9aa4b2; --accent1:#7c3aed; --accent2:#06b6d4; --accent3:#ff7ab6;
+      --glass: rgba(255,255,255,0.03);
+      --radius:18px;
+      --maxw:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{
+      box-sizing:border-box
+    }
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#071018);
+      color:#e6eef6;
+      min-height:100vh;
+    }
+.wrap{
+  max-width:var(--maxw);
+  margin:36px auto;
+  padding:28px
+}
+.hero-bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.65
+}
+.zigzag{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:1400px;height:600px;top:-120px}
+.zigzag::before{
+  content:"";display:block;width:100%;height:100%;background-image:repeating-linear-gradient(135deg,transparent 0 18px, rgba(124,58,237,0.06) 18px 36px);animation:move1 18s linear infinite}
+.zigzag::after{
+  content:"";display:block;width:100%;height:100%;background-image:repeating-linear-gradient(225deg,transparent 0 24px, rgba(6,182,212,0.03) 24px 48px);mix-blend-mode:screen;animation:move2 26s linear infinite}
+@keyframes move1{from{transform:translateX(-10%)}to{transform:translateX(10%)}}
+@keyframes move2{from{transform:translateX(0)}to{transform:translateX(-20%)}}
+
+header{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:70px;height:70px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:grid;place-items:center; font-size: 30px; font-weight:700;color:white}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:var(--muted);text-decoration:none; font-size: 20px; font-weight:600}
+nav a:hover{color:var(--accent3)}
+
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:42px 0}
+.hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),var(--glass));border-radius:var(--radius);padding:28px;box-shadow:0 8px 30px rgba(2,6,23,0.6);position:relative;z-index:6}
+.name{font-size:32px;font-weight:400; margin:0 0 10px}
+.title{color:var(--muted);margin-bottom:18px}
+.cta{display:inline-block;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#021025;font-weight:700;text-decoration:none}
+
+.avatar{display:grid;place-items:center;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border-radius:16px}
+.avatar svg{width:320px;height:auto;max-width:100%;border-radius:12px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:18px;border-radius:14px}
+.muted{color:var(--muted)}
+
+.projects{margin-top:26px}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proj{height:180px;border-radius:12px;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;background:linear-gradient(0deg, rgba(0,0,0,0.35), transparent);color:white}
+
+.skills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{padding:8px 12px; text-decoration: none; color: white; background:rgba(255,255,255,0.03);border-radius:999px;border:1px solid rgba(255,255,255,0.03)}
+
+footer{margin-top:40px;color:var(--muted);font-size:14px;text-align:center}
+
+@media(max-width:980px){.hero{grid-template-columns:1fr;}.projects-grid,.grid{grid-template-columns:repeat(2,1fr)}.avatar svg{width:260px}}
+@media(max-width:600px){.projects-grid,.grid{grid-template-columns:1fr}.avatar svg{width:220px}}
+@media(max-width:430px){header{display: flex; flex-direction: column; align-items: center; }nav{padding-top: 30px;}}
+.hero-card{animation:float 8s ease-in-out infinite}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+.center{text-align:center}
+.row{display:flex;gap:12px;align-items:center}
+
+  </style>
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true">
+    <div class="zigzag"></div>
+  </div>  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AA</div>
+        <div>
+          <div style="font-weight:500; font-size: 40px;">Angono Anstag</div>
+          <div style="font-size:12px;color:var(--muted); font-size: 17px;">Web & Software • Aspiring Computer Engineer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header><main>
+  <section id="home" class="hero">
+    <div class="hero-card">
+      <h1 class="name">Hi, I'm Angono — I build clean interfaces & simple web tools</h1>
+      <div class="title">Front-end focused • JS • React • Node (learning) • UI animations</div>
+      <div class="row" style="margin-bottom:16px">
+        <a class="cta" href="#projects">View projects</a>
+        <a class="pill" style="background:transparent;border:1px solid rgba(255,255,255,0.05);color:var(--muted);text-decoration:none" href="#contact">Contact me</a>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div style="font-weight:700">Latest project</div>
+          <div class="muted">Website for a housing app</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700">Education</div>
+          <div class="muted">Step by Step High School:: Advanced Level <br>Currently:: Year2 NAHPI</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700">Goal</div>
+          <div class="muted">Found a major software company one day</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="avatar" >
+      <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized portrait of a Black web developer">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="#7c3aed"/>
+            <stop offset="1" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+        <rect  width="100%" height="100%" rx="18" fill="url(#g1)"/>
+        <g  transform="translate(150,110)">
+          <ellipse cx="150" cy="120" rx="110" ry="120" fill="#231815" />
+          <path d="M40 120 C30 50 270 50 260 120 Z" fill="#0c0c0c" opacity="0.95" />
+          <circle cx="110" cy="125" r="8" fill="#fff" opacity="0.95" />
+          <circle cx="190" cy="125" r="8" fill="#fff" opacity="0.95" />
+          <rect x="130" y="160" width="40" height="14" rx="8" fill="#5b3c2a" />
+        </g>
+        <g transform="translate(80,320)">
+          <rect  x="30" y="20" width="440" height="180" rx="10" fill="#071421" stroke="#ffffff10" />
+          <rect x="70" y="60" width="360" height="90" rx="8" fill="#021025" />
+          <text x="250" y="115" fill="#9fbfd8" font-size="20" font-family="monospace" text-anchor="middle">console.log('hello world')</text>
+        </g>
+      </svg>
+    </aside>
+  </section>
+
+  <section id="about" style="margin-top:26px">
+    <div class="hero-card">
+      <h2 style="margin-top:0">About me</h2>
+      <div class="muted">I grew up in Oshie and studied in Douala and Bamenda. From a young age I loved computers and building small tools. I am currently a full-stack developer and aiming to create useful, well-designed applications.</div>
+
+      <div style="display:flex;gap:18px;margin-top:18px;align-items:center;flex-wrap:wrap">
+        <div style="flex:0 0 160px">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="small portrait">
+            <rect width="100%" height="100%" rx="12" fill="#071421"/>
+            <circle cx="100" cy="80" r="36" fill="#24160f" />
+            <rect x="60" y="120" width="80" height="36" rx="8" fill="#0b1220" />
+          </svg>
+        </div>
+        <div style="flex:1">
+          <p class="muted">I enjoy turning problems into simple user experiences. Currently learning Node, improving my JavaScript, and practising UI animations. I like working on projects that help students track and calculate grades.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="margin-top:26px">
+    <div class="hero-card">
+      <h2 style="margin-top:0">Skills</h2>
+      <div class="skills" style="margin-top:12px">
+        <div class="pill">HTML</div>
+        <div class="pill">CSS </div>
+        <div class="pill">JavaScript</div>
+        <div class="pill">React </div>
+        <div class="pill">Git</div>
+        <div class="pill">UI Animation</div>
+      </div>
+
+      <div style="margin-top:18px" class="muted">I build responsive interfaces, prefer clean code, and like to build small projects that teach me new concepts quickly.</div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2 style="margin-bottom:12px">Projects</h2>
+    <div class="projects-grid">
+      <div class="proj" style=" text-align: center; padding-bottom: 40px; align-items: center; background-image:linear-gradient(135deg, rgba(124,58,237,0.28), rgba(6,182,212,0.18)), url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><rect fill=\"%23020b12\" width=\"100%\" height=\"100%\"/><text x=\"50%\" y=\"50%\" text-anchor=\"middle\" fill=\"%23ffffffaa\" font-size=\"20\"></text></svg>
+        <div style="font-weight:700">Website for a Housing </div>
+        <div class="muted">This website function is to show how the app functions and special features </div>
+      </div>
+      <div class="proj" style=" text-align: center; padding-bottom: 40px; background-image:linear-gradient(135deg, rgba(6,182,212,0.18), rgba(255,122,182,0.14)), url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><rect fill=\"%2300070b\" width=\"100%\" height=\"100%\"/><text x=\"50%\" y=\"50%\" text-anchor=\"middle\" fill=\"%23ffffffaa\" font-size=\"20\"></text></svg>
+        <div style="font-weight:700">Grade calculator</div>
+        <div class="muted">Site meant for tracking grades and calculating GPA</div>
+      </div>
+      <div class="proj" style=" text-align: center; padding-bottom: 40px; background-image:linear-gradient(135deg, rgba(255,122,182,0.14), rgba(124,58,237,0.16)), url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><rect fill=\"%23001012\" width=\"100%\" height=\"100%\"/><text x=\"50%\" y=\"50%\" text-anchor=\"middle\" fill=\"%23ffffffaa\" font-size=\"20\"></text></svg>
+        <div style="font-weight:700">School Event Site</div>
+        <div class="muted">Events & notices for students</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="margin-top:26px">
+    <div class="hero-card">
+      <h2 style="margin-top:0">Contact</h2>
+      <p class="muted">Want to collaborate or see source code? Send an email or message on WhatsApp.</p>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+        <a class="pill" href="mailto:angonoanstag1l@gmail.com">Send Mail</a>
+        <a class="pill" href="https://wa.me/237676308155">WhatsApp</a>
+      </div>
+
+      <div style="margin-top:18px">
+        <small class="muted">Prefer a downloadable resume or project screenshots? They are embedded in the project placeholders — you can export from the browser or ask me and I will prepare export versions.</small>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Angono Anstag • Built with care
+  </footer>
+</main>
+
+  </div>  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    })
+
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'p') document.getElementById('projects').scrollIntoView({behavior:'smooth'}); });
+  </script></body>
+</html>
